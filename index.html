@@ -6,6 +6,12 @@
     <title>A.T.R.A.C.T. | Marketing y diseño</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
+<!-- BOTÓN VOLVER ARRIBA -->
+<button id="boton-arriba" onclick="volverArriba()" title="Volver arriba">
+    ↑
+</button>
+
 <body>
 
     <header class="encabezado" id="inicio">
@@ -419,3 +425,402 @@
 
 </body>
 </html>
+
+<section class="seccion configurador" id="presupuesto">
+    <div class="titulo-seccion centrado">
+        <p class="etiqueta">04 / CREA TU PROPUESTA</p>
+        <h2>Diseña tu pack <span>a tu medida.</span></h2>
+        <p>
+            Selecciona lo que necesita tu negocio y descubre
+            cuánto costaría tu propuesta personalizada.
+        </p>
+    </div>
+
+    <div class="calculadora">
+        <div class="opciones-presupuesto">
+            <h3>Elige tus productos y servicios</h3>
+
+            <label class="opcion">
+                <span>
+                    <strong>Expositor NFC + QR</strong>
+                    <small>Información al alcance de todos</small>
+                </span>
+                <input type="checkbox" class="producto" value="29.90">
+                <b>29,90 €</b>
+            </label>
+
+            <label class="opcion">
+                <span>
+                    <strong>Pegatinas NFC y QR</strong>
+                    <small>Comparte tus enlaces fácilmente</small>
+                </span>
+                <input type="checkbox" class="producto" value="5.90">
+                <b>5,90 €</b>
+            </label>
+
+            <label class="opcion">
+                <span>
+                    <strong>Tarjetas de visita</strong>
+                    <small>Pack de 100 unidades</small>
+                </span>
+                <input type="checkbox" class="producto" value="19.90">
+                <b>19,90 €</b>
+            </label>
+
+            <label class="opcion">
+                <span>
+                    <strong>Folletos publicitarios</strong>
+                    <small>Pack de 100 unidades</small>
+                </span>
+                <input type="checkbox" class="producto" value="39.90">
+                <b>39,90 €</b>
+            </label>
+
+            <label class="opcion">
+                <span>
+                    <strong>Diseño de logotipo</strong>
+                    <small>Identidad visual para tu marca</small>
+                </span>
+                <input type="checkbox" class="producto" value="45">
+                <b>45 €</b>
+            </label>
+
+            <label class="opcion">
+                <span>
+                    <strong>Página web básica</strong>
+                    <small>Tu negocio en Internet</small>
+                </span>
+                <input type="checkbox" class="producto" value="180">
+                <b>180 €</b>
+            </label>
+        </div>
+
+        <div class="resultado-presupuesto">
+            <span class="etiqueta">TU PRESUPUESTO</span>
+            <h3>Tu selección</h3>
+
+            <div id="listaSeleccion">
+                Todavía no has seleccionado nada.
+            </div>
+
+            <div class="total">
+                <small>PRECIO TOTAL ORIENTATIVO</small>
+                <strong id="total">0,00 €</strong>
+            </div>
+
+            <button class="boton" id="enviarPresupuesto">
+                Solicitar mi propuesta ↗
+            </button>
+
+            <p class="aviso">
+                Precios orientativos. El presupuesto definitivo
+                se confirmará con A.T.R.A.C.T.
+            </p>
+        </div>
+    </div>
+</section>
+
+<script>
+const productos = document.querySelectorAll(".producto");
+const total = document.getElementById("total");
+const lista = document.getElementById("listaSeleccion");
+
+function actualizarPresupuesto() {
+    let suma = 0;
+    let seleccionados = [];
+
+    productos.forEach(producto => {
+        if (producto.checked) {
+            suma += Number(producto.value);
+
+            const nombre = producto.parentElement
+                .querySelector("strong").textContent;
+
+            seleccionados.push(nombre);
+        }
+    });
+
+    total.textContent = suma.toFixed(2)
+        .replace(".", ",") + " €";
+
+    if (seleccionados.length === 0) {
+        lista.innerHTML = "Todavía no has seleccionado nada.";
+    } else {
+        lista.innerHTML = seleccionados
+            .map(nombre => `<p>✓ ${nombre}</p>`)
+            .join("");
+    }
+}
+
+productos.forEach(producto => {
+    producto.addEventListener("change", actualizarPresupuesto);
+});
+
+document.getElementById("enviarPresupuesto")
+.addEventListener("click", function() {
+
+    const seleccionados = [...productos]
+        .filter(p => p.checked)
+        .map(p => p.parentElement.querySelector("strong").textContent);
+
+    if (seleccionados.length === 0) {
+        alert("Primero selecciona algún producto.");
+        return;
+    }
+
+    const mensaje = "Hola A.T.R.A.C.T. Quiero información sobre:\n\n"
+        + seleccionados.join("\n")
+        + "\n\nPrecio orientativo: " + total.textContent;
+
+    window.location.href =
+        "mailto:contacto@atract.es?subject="
+        + encodeURIComponent("Mi presupuesto A.T.R.A.C.T.")
+        + "&body=" + encodeURIComponent(mensaje);
+});
+</script>
+
+<!-- GALERÍA DE TRABAJOS -->
+<section class="seccion galeria" id="galeria">
+    <div class="titulo-seccion">
+        <span class="etiqueta">NUESTROS TRABAJOS</span>
+        <h2>Ideas que hacen <span>crecer tu negocio</span></h2>
+        <p>Descubre algunos ejemplos de lo que podemos crear para mejorar la imagen de tu empresa.</p>
+    </div>
+
+    <div class="galeria-grid">
+
+        <div class="galeria-item" onclick="ampliarImagen(this)">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800" alt="Diseño para restaurante">
+            <div class="galeria-info">
+                <span>HOSTELERÍA</span>
+                <h3>Imagen para restaurantes</h3>
+                <p>Diseños que llaman la atención de los clientes.</p>
+            </div>
+        </div>
+
+        <div class="galeria-item" onclick="ampliarImagen(this)">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800" alt="Publicidad para tiendas">
+            <div class="galeria-info">
+                <span>COMERCIO</span>
+                <h3>Publicidad para tiendas</h3>
+                <p>Una imagen atractiva para destacar tu negocio.</p>
+            </div>
+        </div>
+
+        <div class="galeria-item" onclick="ampliarImagen(this)">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800" alt="Diseño turístico">
+            <div class="galeria-info">
+                <span>TURISMO</span>
+                <h3>Promoción turística</h3>
+                <p>Material visual para atraer visitantes.</p>
+            </div>
+        </div>
+
+        <div class="galeria-item" onclick="ampliarImagen(this)">
+            <img src="https://images.unsplash.com/photo-1504274066651-8d31a536b11a?w=800" alt="Tarjetas de visita">
+            <div class="galeria-info">
+                <span>DISEÑO</span>
+                <h3>Tarjetas de visita</h3>
+                <p>Una presentación profesional para tu empresa.</p>
+            </div>
+        </div>
+
+        <div class="galeria-item" onclick="ampliarImagen(this)">
+            <img src="https://images.unsplash.com/photo-1557683316-973673baf926?w=800" alt="Diseño gráfico">
+            <div class="galeria-info">
+                <span>IDENTIDAD</span>
+                <h3>Diseño de marca</h3>
+                <p>Colores y diseños que representan tu negocio.</p>
+            </div>
+        </div>
+
+        <div class="galeria-item" onclick="ampliarImagen(this)">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800" alt="Experiencia digital">
+            <div class="galeria-info">
+                <span>TECNOLOGÍA</span>
+                <h3>Soluciones digitales</h3>
+                <p>Recursos para conectar con tus clientes.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- VENTANA PARA AMPLIAR IMÁGENES -->
+<div id="visor-imagen" class="visor-imagen" onclick="cerrarImagen()">
+    <span class="cerrar-visor">&times;</span>
+    <img id="imagen-ampliada" src="" alt="Imagen ampliada">
+</div>
+
+<!-- RECOMENDADOR DE PACKS -->
+<section class="seccion recomendador" id="recomendador">
+    <div class="titulo-seccion">
+        <span class="etiqueta">ENCUENTRA TU SOLUCIÓN</span>
+        <h2>¿Qué necesita <span>tu negocio?</span></h2>
+        <p>Responde a estas preguntas y te recomendaremos una opción para mejorar tu negocio.</p>
+    </div>
+
+    <div class="test-box">
+        <label for="tipo-negocio">¿Qué tipo de negocio tienes?</label>
+
+        <select id="tipo-negocio">
+            <option value="">Selecciona tu negocio</option>
+            <option value="restaurante">Restaurante o cafetería</option>
+            <option value="tienda">Tienda o comercio</option>
+            <option value="turismo">Turismo o alojamiento</option>
+            <option value="servicio">Servicios profesionales</option>
+            <option value="otro">Otro negocio</option>
+        </select>
+
+        <label for="objetivo-negocio">¿Qué quieres mejorar?</label>
+
+        <select id="objetivo-negocio">
+            <option value="">Selecciona tu objetivo</option>
+            <option value="redes">Redes sociales y publicidad</option>
+            <option value="clientes">Atraer nuevos clientes</option>
+            <option value="imagen">Imagen de mi negocio</option>
+            <option value="digital">Digitalizar mi negocio</option>
+        </select>
+
+        <button onclick="recomendarPack()" class="boton-recomendador">
+            Descubrir mi pack
+        </button>
+
+        <div id="resultado-pack" class="resultado-pack"></div>
+    </div>
+</section>
+
+<script>
+function recomendarPack() {
+
+    const tipo = document.getElementById("tipo-negocio").value;
+    const objetivo = document.getElementById("objetivo-negocio").value;
+    const resultado = document.getElementById("resultado-pack");
+
+    if (!tipo || !objetivo) {
+        resultado.innerHTML = "Por favor, completa las dos preguntas para descubrir tu recomendación.";
+        resultado.classList.add("mostrar");
+        return;
+    }
+
+    let pack = "Pack Impulso";
+    let descripcion = "";
+
+    if (objetivo === "redes") {
+        pack = "Pack Digital";
+        descripcion = "Te recomendamos mejorar tus redes sociales, tus diseños digitales y tu publicidad online.";
+    }
+
+    if (objetivo === "clientes") {
+        pack = "Pack Impulso";
+        descripcion = "Te recomendamos potenciar la visibilidad de tu negocio con materiales promocionales, diseños atractivos y soluciones para captar clientes.";
+    }
+
+    if (objetivo === "imagen") {
+        pack = "Pack Imagen";
+        descripcion = "Te recomendamos renovar tu imagen con diseños personalizados, tarjetas, carteles y material visual.";
+    }
+
+    if (objetivo === "digital") {
+        pack = "Pack Digital";
+        descripcion = "Te recomendamos incorporar soluciones digitales, códigos QR, NFC y recursos para facilitar la conexión con tus clientes.";
+    }
+
+    let extra = "";
+
+    if (tipo === "restaurante") {
+        extra = " En tu restaurante o cafetería puedes utilizar menús digitales, carteles y promociones.";
+    }
+
+    if (tipo === "tienda") {
+        extra = " En tu tienda puedes destacar tus productos, ofertas y promociones.";
+    }
+
+    if (tipo === "turismo") {
+        extra = " En tu negocio turístico puedes ofrecer información digital, publicidad y contenido para visitantes.";
+    }
+
+    if (tipo === "servicio") {
+        extra = " Para tus servicios puedes mejorar tu presentación, identidad y comunicación.";
+    }
+
+    if (tipo === "otro") {
+        extra = " Podemos adaptar los diseños y recursos a las necesidades de tu negocio.";
+    }
+
+    resultado.innerHTML =
+        "<h3>¡Tu recomendación es: " + pack + "!</h3>" +
+        "<p>" + descripcion + extra + "</p>" +
+        "<p><strong>En A.T.R.A.C.T. podemos personalizar esta propuesta para ti.</strong></p>";
+
+    resultado.classList.add("mostrar");
+}
+
+<!-- PREGUNTAS FRECUENTES -->
+<section class="seccion preguntas" id="preguntas">
+
+    <div class="titulo-seccion">
+        <span class="etiqueta">¿TIENES DUDAS?</span>
+        <h2>Preguntas <span>frecuentes</span></h2>
+        <p>Resolvemos algunas de las dudas más habituales sobre A.T.R.A.C.T.</p>
+    </div>
+
+    <div class="faq-container">
+
+        <details class="faq">
+            <summary>¿Qué es A.T.R.A.C.T.?</summary>
+            <p>A.T.R.A.C.T. es una propuesta de empresa que ayuda a pequeños negocios a mejorar su imagen, publicidad y presencia mediante productos personalizados y soluciones de marketing.</p>
+        </details>
+
+        <details class="faq">
+            <summary>¿Qué tipo de negocios pueden contratar nuestros servicios?</summary>
+            <p>Trabajamos pensando en tiendas, restaurantes, cafeterías, alojamientos, negocios turísticos y otros pequeños comercios.</p>
+        </details>
+
+        <details class="faq">
+            <summary>¿Podemos personalizar los productos?</summary>
+            <p>Sí, la idea es adaptar los diseños, productos y recursos a la imagen y necesidades de cada negocio.</p>
+        </details>
+
+        <details class="faq">
+            <summary>¿Para qué sirven los códigos QR y NFC?</summary>
+            <p>Permiten acceder rápidamente a información, páginas web, redes sociales, menús digitales o contactos utilizando el móvil.</p>
+        </details>
+
+        <details class="faq">
+            <summary>¿Cómo puedo pedir un presupuesto?</summary>
+            <p>Puedes utilizar nuestro configurador de presupuesto o contactar con nosotros para explicar qué necesitas.</p>
+        </details>
+
+        <details class="faq">
+            <summary>¿Es necesario contratar un pack completo?</summary>
+            <p>No necesariamente. La idea es ofrecer soluciones que puedan adaptarse a las necesidades de cada pequeño negocio.</p>
+        </details>
+
+    </div>
+
+</section>
+
+function volverArriba() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+window.addEventListener("scroll", function() {
+    const boton = document.getElementById("boton-arriba");
+
+    if (window.scrollY > 400) {
+        boton.classList.add("visible");
+    } else {
+        boton.classList.remove("visible");
+    }
+});
+
+<button id="modo-boton" class="modo-boton" onclick="cambiarModo()">
+    ☾ Modo oscuro
+</button>
+
+
+
